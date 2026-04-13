@@ -1,0 +1,9 @@
+env:
+  seed: 42
+  device: cuda:0
+
+vision_model:
+  checkpoint_path: checkpoints/
+  model_name: Qwen/Qwen3.5-2B
+  generate_params:
+    temperature: 0.5
