@@ -1,0 +1,14 @@
+paths:
+  table_file: 'data/init/scored_merged.csv'
+  images_path: 'data/images/science_selected/'
+  result_path: 'results/'
+
+env:
+  device: cuda:1
+
+model:
+  name: Qwen/Qwen3.5-2B
+  cache_path: cache/
+  generate_params:
+    temperature: 0.0
+    max_new_tokens: 32

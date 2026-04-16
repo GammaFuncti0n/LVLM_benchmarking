@@ -1,6 +1,7 @@
 /data
 .env
 /logs
-/checkpoints
+/cache
+/results
 __pycache__
 *.ipynb
