@@ -1,0 +1,15 @@
+paths:
+  table_file: 'results/generator_Qwen3_5_2B.csv'
+  images_path: 'data/images/science_selected/'
+  result_path: 'results/'
+
+env:
+  device: cuda:1 #5
+
+model:
+  name: Qwen/Qwen3.5-9B #Qwen/Qwen3.6-35B-A3B #Qwen/Qwen3.5-9B
+  cache_path: cache/
+  generate_params:
+    temperature: 0.0
+    max_think_tokens: 256
+    max_new_tokens: 1024

@@ -39,9 +39,13 @@ class GenerateRunner(BaseRunner):
             try:
                 img = Image.open(os.path.join(self.images_path, file_name))
             except:
-                continue
-
-            model_out = model.call_model(question, img)
+                logger.info(f'Can not open image {i}: {file_name}')
+                img = None
+            
+            if img:
+                model_out = model.call_model(question, img)
+            else:
+                model_out = None
 
             df_atomic = pd.DataFrame({'filename': [file_name], 'question': [question], 'answer': [answer], 'model_answer': [model_out]})
 
@@ -54,9 +58,3 @@ class GenerateRunner(BaseRunner):
             df_result = pd.concat([df_result, df_atomic])
             df_result.to_csv(self.result_file, index=False)
             logger.info(f'Save {i}: {model_out[:50]}')
-
-
-
-        # img = Image.open("data/images/science_selected/001_eng_science.png")
-
-        # print(model.call_model('Describe what is on image', img))
