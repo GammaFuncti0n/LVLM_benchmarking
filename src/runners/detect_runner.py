@@ -70,7 +70,7 @@ class DetectorRunner(BaseRunner):
             
             df_result = pd.concat([df_result, df_atomic])
             df_result.to_csv(self.result_file, index=False)
-            logger.info(f'Save {i}: {model_out[:50]}')
+            logger.info(f'Save {i}: {model_out[:50] if model_out else None}')
 
 def fix_apostrophe(s: str) -> str:
     key = '"reasoning": "'

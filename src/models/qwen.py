@@ -63,15 +63,18 @@ class Qwen3_5():
         # Control length of thinking
         self.think_token_id = self.processor.tokenizer.convert_tokens_to_ids("<think>")
         self.end_think_token_id = self.processor.tokenizer.convert_tokens_to_ids("</think>")
+        self.bracket_open_token_id = self.processor.tokenizer.convert_tokens_to_ids("{\"")
 
         assert isinstance(self.think_token_id, int)
         assert isinstance(self.end_think_token_id, int)
+        assert isinstance(self.bracket_open_token_id, int)
 
         self.logits_processor = LogitsProcessorList([
             ThinkLimiter(
                 self.think_token_id,
                 self.end_think_token_id,
-                max_think_tokens=self.max_think_tokens
+                self.max_think_tokens,
+                self.bracket_open_token_id
             )
         ])
 
@@ -126,10 +129,11 @@ class Qwen3_5():
         return out_text
 
 class ThinkLimiter(LogitsProcessor):
-    def __init__(self, think_token_id: int, end_think_token_id: int, max_think_tokens: int) -> None:
+    def __init__(self, think_token_id: int, end_think_token_id: int, max_think_tokens: int, bracket_open_token_id: int) -> None:
         self.think_token_id = think_token_id
         self.end_think_token_id = end_think_token_id
         self.max_think_tokens = max_think_tokens
+        self.bracket_open_token_id = bracket_open_token_id
 
     def __call__(self, input_ids, scores):
         for i in range(input_ids.shape[0]):
@@ -145,5 +149,9 @@ class ThinkLimiter(LogitsProcessor):
             if tokens_after == self.max_think_tokens:
                 scores[i, :] = -float("inf")
                 scores[i, self.end_think_token_id] = 0.0
+
+            if tokens_after == (self.max_think_tokens + 1):
+                scores[i, :] = -float("inf")
+                scores[i, self.bracket_open_token_id] = 0.0
 
         return scores
